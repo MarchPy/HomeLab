@@ -1,7 +1,7 @@
 import os
-import hashlib
 import json
 import socket
+import hashlib
 from dnslib import DNSRecord, RR, A
 
 
@@ -84,8 +84,8 @@ def main():
             
         
         up = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) # Cria um novo socket para enviar a requisição para o servidor DNS real
-        up.settimeout(5) # Define um timeout de 5 segundos para a resposta do servidor DNS real
-        up.sendto(data, ("1.1.1.1", 53)) # Envia a requisição para o servidor DNS real (Cloudflare)
+        up.settimeout(10) # Define um timeout de 5 segundos para a resposta do servidor DNS real
+        up.sendto(data, ("8.8.8.8", 53)) # Envia a requisição para o servidor DNS real (Cloudflare)
         response, _ = up.recvfrom(4096) # Recebe a resposta do servidor DNS real
         up.close() # Fecha o socket que enviou a requisição para o servidor DNS real
         sock.sendto(response, client) # Envia a resposta de volta para o cliente

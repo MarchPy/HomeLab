@@ -1,0 +1,7 @@
+services:
+  pyhole:
+    build: ./pyhole
+    container_name: pyhole
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:53:5300/udp"
